@@ -253,10 +253,33 @@ export default function DashboardPage() {
       )}
 
       {loading || !data ? (
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-          {[1, 2, 3, 4].map((i) => (
-            <div key={i} className="h-24 rounded-2xl bg-white border border-slate-200 animate-pulse" />
-          ))}
+        <div className="space-y-6 animate-pulse">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+            {[1, 2, 3, 4].map((i) => (
+              <div key={i} className="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 space-y-3">
+                <div className="h-3 w-24 rounded-full bg-slate-200" />
+                <div className="h-7 w-20 rounded-lg bg-slate-200" />
+                <div className="h-2.5 w-16 rounded-full bg-slate-100" />
+              </div>
+            ))}
+          </div>
+          <div className="bg-white rounded-2xl border border-slate-200 p-5 space-y-3">
+            <div className="flex justify-between">
+              <div className="h-4 w-36 rounded-full bg-slate-200" />
+              <div className="h-5 w-20 rounded-full bg-slate-100" />
+            </div>
+            <div className="h-3 w-full rounded-full bg-slate-100" />
+          </div>
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            {[1, 2].map((i) => (
+              <div key={i} className="bg-white rounded-2xl border border-slate-200 p-5 space-y-3">
+                <div className="h-4 w-32 rounded-full bg-slate-200" />
+                <div className="h-10 w-full rounded-xl bg-slate-100" />
+                <div className="h-10 w-full rounded-xl bg-slate-100" />
+                <div className="h-10 w-full rounded-xl bg-slate-100" />
+              </div>
+            ))}
+          </div>
         </div>
       ) : (
         <div className="space-y-6">

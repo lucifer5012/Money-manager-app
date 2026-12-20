@@ -193,9 +193,12 @@ export default function AppShell({
 
       {/* Main Content */}
       <div className="flex-1 lg:pl-60 flex flex-col min-h-screen pb-28 lg:pb-0">
+        {isNativeApp && (
+          <div className="sticky top-0 z-30 h-9 w-full bg-slate-900 shrink-0" />
+        )}
         <header
-          className={`sticky top-0 z-20 bg-white border-b border-slate-200 px-4 sm:px-6 flex items-center justify-between gap-3 ${
-            isNativeApp ? 'pt-10 pb-3 min-h-[84px]' : 'pt-[env(safe-area-inset-top)] min-h-16 py-2'
+          className={`sticky z-20 bg-white border-b border-slate-200 px-4 sm:px-6 h-16 flex items-center justify-between gap-3 ${
+            isNativeApp ? 'top-9' : 'top-0 pt-[env(safe-area-inset-top)]'
           }`}
         >
           <div className="flex items-center gap-3 min-w-0">
@@ -283,7 +286,7 @@ export default function AppShell({
           <div className="relative w-72 max-w-[85vw] bg-white h-full flex flex-col shadow-2xl z-10 animate-drawer-in">
             <div
               className={`flex items-center justify-between px-4 border-b border-slate-100 ${
-                isNativeApp ? 'pt-10 pb-3 min-h-[84px]' : 'h-16'
+                isNativeApp ? 'pt-11 pb-3 min-h-[88px]' : 'h-16'
               }`}
             >
               <div className="flex items-center gap-2">

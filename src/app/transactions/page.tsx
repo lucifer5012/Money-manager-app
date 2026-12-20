@@ -196,7 +196,17 @@ export default function TransactionsPage() {
 
       <div className="bg-white rounded-2xl border border-slate-200 overflow-hidden">
         {loading ? (
-          <div className="p-8 text-center text-sm text-slate-500">Loading...</div>
+          <div className="p-4 space-y-3 animate-pulse">
+            {[1, 2, 3, 4, 5].map((i) => (
+              <div key={i} className="flex items-center justify-between py-2">
+                <div className="space-y-2">
+                  <div className="h-3.5 w-40 rounded-full bg-slate-200" />
+                  <div className="h-2.5 w-28 rounded-full bg-slate-100" />
+                </div>
+                <div className="h-4 w-14 rounded-lg bg-slate-200" />
+              </div>
+            ))}
+          </div>
         ) : tab === 'expenses' ? (
           expenses.length === 0 ? (
             <div className="p-10 text-center text-xs text-slate-500">
