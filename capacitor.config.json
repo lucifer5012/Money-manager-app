@@ -3,7 +3,7 @@
   "appName": "My Money Manager",
   "webDir": "capacitor-web",
   "server": {
-    "url": "https://calm-starburst-39cde2.netlify.app",
+    "url": "https://money-manager-app-rho.vercel.app",
     "cleartext": false
   },
   "android": {
