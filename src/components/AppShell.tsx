@@ -49,8 +49,13 @@ export default function AppShell({
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [notifOpen, setNotifOpen] = useState(false);
   const [notifications, setNotifications] = useState<AppNotification[]>([]);
+  const [isNativeApp, setIsNativeApp] = useState(false);
 
   const unreadCount = notifications.filter((n) => !n.is_read).length;
+
+  useEffect(() => {
+    setIsNativeApp(typeof window !== 'undefined' && 'Capacitor' in window);
+  }, []);
 
   useEffect(() => {
     let active = true;
@@ -174,8 +179,12 @@ export default function AppShell({
       </aside>
 
       {/* Main Content */}
-      <div className="flex-1 lg:pl-60 flex flex-col min-h-screen pb-24 lg:pb-0">
-        <header className="sticky top-0 z-20 bg-white/95 backdrop-blur border-b border-slate-200 px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <div className="flex-1 lg:pl-60 flex flex-col min-h-screen pb-28 lg:pb-0">
+        <header
+          className={`sticky top-0 z-20 bg-white/95 backdrop-blur border-b border-slate-200 px-4 sm:px-6 flex items-center justify-between gap-3 transition-all ${
+            isNativeApp ? 'pt-8 pb-3 min-h-[76px]' : 'pt-[env(safe-area-inset-top)] min-h-16 py-2'
+          }`}
+        >
           <div className="flex items-center gap-3 min-w-0">
             <button
               onClick={() => setMobileMenuOpen(true)}
@@ -206,7 +215,7 @@ export default function AppShell({
               </button>
 
               {notifOpen && (
-                <div className="absolute right-0 mt-2 w-80 sm:w-96 bg-white rounded-2xl shadow-xl border border-slate-200 p-3 z-50">
+                <div className="absolute right-0 mt-2 w-80 sm:w-96 bg-white rounded-2xl shadow-xl border border-slate-200 p-3 z-50 animate-scale-in">
                   <div className="flex items-center justify-between pb-2 mb-2 border-b border-slate-100">
                     <span className="text-sm font-semibold text-slate-900">Alerts</span>
                     {unreadCount > 0 && (
@@ -246,18 +255,24 @@ export default function AppShell({
           </div>
         </header>
 
-        <main className="flex-1 p-4 sm:p-6 max-w-6xl w-full mx-auto">{children}</main>
+        <main key={pathname} className="flex-1 p-4 sm:p-6 max-w-6xl w-full mx-auto animate-fade-in-up">
+          {children}
+        </main>
       </div>
 
       {/* Mobile Drawer */}
       {mobileMenuOpen && (
         <div className="fixed inset-0 z-50 lg:hidden flex">
           <div
-            className="fixed inset-0 bg-slate-900/40"
+            className="fixed inset-0 bg-slate-900/40 backdrop-blur-[2px] animate-backdrop-in"
             onClick={() => setMobileMenuOpen(false)}
           />
-          <div className="relative w-72 max-w-[85vw] bg-white h-full flex flex-col shadow-xl z-10">
-            <div className="flex items-center justify-between px-4 h-16 border-b border-slate-100">
+          <div className="relative w-72 max-w-[85vw] bg-white h-full flex flex-col shadow-2xl z-10 animate-drawer-in">
+            <div
+              className={`flex items-center justify-between px-4 border-b border-slate-100 ${
+                isNativeApp ? 'pt-8 pb-3 min-h-[76px]' : 'h-16'
+              }`}
+            >
               <div className="flex items-center gap-2">
                 <div className="h-8 w-8 rounded-lg bg-slate-900 text-white flex items-center justify-center">
                   <IndianRupee className="h-4 w-4" />

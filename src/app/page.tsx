@@ -247,7 +247,7 @@ export default function DashboardPage() {
         <div className="space-y-6">
           {/* 4 Essential Cards */}
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-            <div className="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5">
+            <div className="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 apple-card">
               <div className="flex items-center justify-between text-slate-500 text-xs font-medium">
                 <span>Available Balance</span>
                 <Wallet className="h-4 w-4 text-slate-700" />
@@ -264,7 +264,7 @@ export default function DashboardPage() {
               </p>
             </div>
 
-            <div className="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5">
+            <div className="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 apple-card">
               <div className="flex items-center justify-between text-slate-500 text-xs font-medium">
                 <span>Spent This Month</span>
                 <TrendingDown className="h-4 w-4 text-red-600" />
@@ -281,7 +281,7 @@ export default function DashboardPage() {
               </p>
             </div>
 
-            <div className="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5">
+            <div className="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 apple-card">
               <div className="flex items-center justify-between text-slate-500 text-xs font-medium">
                 <span>Daily Limit Left</span>
                 <TrendingUp className="h-4 w-4 text-emerald-600" />
@@ -294,7 +294,7 @@ export default function DashboardPage() {
               </p>
             </div>
 
-            <div className="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5">
+            <div className="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 apple-card">
               <div className="flex items-center justify-between text-slate-500 text-xs font-medium">
                 <span>Monthly Savings</span>
                 <PiggyBank className="h-4 w-4 text-emerald-600" />
@@ -475,10 +475,10 @@ export default function DashboardPage() {
 
       {/* Quick Add Expense Modal */}
       {quickExpenseOpen && (
-        <div className="fixed inset-0 z-50 bg-slate-900/40 flex items-center justify-center p-4">
+        <div className="fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-[2px] flex items-center justify-center p-4">
           <form
             onSubmit={handleQuickExpense}
-            className="w-full max-w-md bg-white rounded-2xl border border-slate-200 shadow-xl p-6 space-y-4"
+            className="w-full max-w-md bg-white rounded-2xl border border-slate-200 shadow-xl p-6 space-y-4 animate-scale-in"
           >
             <div className="flex items-center justify-between">
               <h3 className="text-base font-bold text-slate-900">Quick Add Expense</h3>
@@ -559,10 +559,10 @@ export default function DashboardPage() {
 
       {/* Quick Add Income Modal */}
       {quickIncomeOpen && (
-        <div className="fixed inset-0 z-50 bg-slate-900/40 flex items-center justify-center p-4">
+        <div className="fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-[2px] flex items-center justify-center p-4">
           <form
             onSubmit={handleQuickIncome}
-            className="w-full max-w-md bg-white rounded-2xl border border-slate-200 shadow-xl p-6 space-y-4"
+            className="w-full max-w-md bg-white rounded-2xl border border-slate-200 shadow-xl p-6 space-y-4 animate-scale-in"
           >
             <div className="flex items-center justify-between">
               <h3 className="text-base font-bold text-slate-900">Quick Add Income</h3>

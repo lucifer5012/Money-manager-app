@@ -3,6 +3,8 @@
 :root {
   --background: #f8fafc;
   --foreground: #0f172a;
+  --apple-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --apple-sheet: cubic-bezier(0.32, 0.72, 0, 1);
 }
 
 @theme inline {
@@ -12,12 +14,115 @@
   --font-mono: var(--font-geist-mono);
 }
 
+html {
+  scroll-behavior: smooth;
+  -webkit-tap-highlight-color: transparent;
+}
+
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+  overscroll-behavior-y: contain;
+  -webkit-overflow-scrolling: touch;
 }
 
 * {
   border-color: #e2e8f0;
+}
+
+/* Apple-style butter-smooth interactive controls */
+button,
+a,
+input,
+select,
+textarea {
+  transition:
+    transform 0.2s var(--apple-ease),
+    background-color 0.22s var(--apple-ease),
+    border-color 0.22s var(--apple-ease),
+    color 0.2s var(--apple-ease),
+    box-shadow 0.25s var(--apple-ease),
+    opacity 0.2s var(--apple-ease);
+}
+
+button:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+button:active:not(:disabled),
+a:active {
+  transform: scale(0.96);
+}
+
+@keyframes appleFadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes appleScaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.92) translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes appleBackdropIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes appleDrawerIn {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: appleFadeInUp 0.36s var(--apple-ease) both;
+}
+
+.animate-scale-in {
+  animation: appleScaleIn 0.32s var(--apple-sheet) both;
+}
+
+.animate-backdrop-in {
+  animation: appleBackdropIn 0.25s ease-out both;
+}
+
+.animate-drawer-in {
+  animation: appleDrawerIn 0.34s var(--apple-sheet) both;
+}
+
+.apple-card {
+  transition:
+    transform 0.26s var(--apple-ease),
+    box-shadow 0.26s var(--apple-ease),
+    border-color 0.26s var(--apple-ease);
+}
+
+.apple-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px -10px rgba(15, 23, 42, 0.1);
+}
+
+.apple-card:active {
+  transform: scale(0.985);
 }
