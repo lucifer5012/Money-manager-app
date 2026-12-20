@@ -31,49 +31,40 @@ body {
   border-color: #e2e8f0;
 }
 
-/* Apple-style butter-smooth interactive controls */
+/* GPU-accelerated 60fps Apple-style button & link micro-interactions */
 button,
-a,
-input,
-select,
-textarea {
+a {
   transition:
-    transform 0.2s var(--apple-ease),
-    background-color 0.22s var(--apple-ease),
-    border-color 0.22s var(--apple-ease),
-    color 0.2s var(--apple-ease),
-    box-shadow 0.25s var(--apple-ease),
-    opacity 0.2s var(--apple-ease);
-}
-
-button:hover:not(:disabled) {
-  transform: translateY(-1px);
+    transform 0.16s var(--apple-ease),
+    background-color 0.18s ease,
+    opacity 0.16s ease;
+  will-change: transform;
 }
 
 button:active:not(:disabled),
 a:active {
-  transform: scale(0.96);
+  transform: scale(0.95);
 }
 
 @keyframes appleFadeInUp {
   from {
     opacity: 0;
-    transform: translateY(14px) scale(0.99);
+    transform: translate3d(0, 10px, 0);
   }
   to {
     opacity: 1;
-    transform: translateY(0) scale(1);
+    transform: translate3d(0, 0, 0);
   }
 }
 
 @keyframes appleScaleIn {
   from {
     opacity: 0;
-    transform: scale(0.92) translateY(12px);
+    transform: scale3d(0.94, 0.94, 1) translate3d(0, 8px, 0);
   }
   to {
     opacity: 1;
-    transform: scale(1) translateY(0);
+    transform: scale3d(1, 1, 1) translate3d(0, 0, 0);
   }
 }
 
@@ -88,41 +79,33 @@ a:active {
 
 @keyframes appleDrawerIn {
   from {
-    transform: translateX(-100%);
+    transform: translate3d(-100%, 0, 0);
   }
   to {
-    transform: translateX(0);
+    transform: translate3d(0, 0, 0);
   }
 }
 
 .animate-fade-in-up {
-  animation: appleFadeInUp 0.36s var(--apple-ease) both;
+  animation: appleFadeInUp 0.24s var(--apple-ease) both;
 }
 
 .animate-scale-in {
-  animation: appleScaleIn 0.32s var(--apple-sheet) both;
+  animation: appleScaleIn 0.24s var(--apple-sheet) both;
 }
 
 .animate-backdrop-in {
-  animation: appleBackdropIn 0.25s ease-out both;
+  animation: appleBackdropIn 0.18s ease-out both;
 }
 
 .animate-drawer-in {
-  animation: appleDrawerIn 0.34s var(--apple-sheet) both;
+  animation: appleDrawerIn 0.26s var(--apple-sheet) both;
 }
 
 .apple-card {
-  transition:
-    transform 0.26s var(--apple-ease),
-    box-shadow 0.26s var(--apple-ease),
-    border-color 0.26s var(--apple-ease);
-}
-
-.apple-card:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 10px 25px -10px rgba(15, 23, 42, 0.1);
+  transition: transform 0.2s var(--apple-ease), box-shadow 0.2s var(--apple-ease);
 }
 
 .apple-card:active {
-  transform: scale(0.985);
+  transform: scale3d(0.98, 0.98, 1);
 }

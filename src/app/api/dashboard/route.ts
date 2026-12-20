@@ -9,7 +9,6 @@ import {
 import {
   evaluateBudgetStatus,
   getEffectiveMonthlyBudget,
-  syncBudgetAndBillNotifications,
 } from '@/lib/finance-engine';
 
 export async function GET(request: NextRequest) {
@@ -21,8 +20,6 @@ export async function GET(request: NextRequest) {
   const prevMonthKey = getPreviousMonthKey(monthKey);
   const { start, end, daysInMonth } = getMonthDateRange(monthKey);
   const prevRange = getMonthDateRange(prevMonthKey);
-
-  await syncBudgetAndBillNotifications(supabase, user.id, monthKey);
 
   const [
     monthlyBudget,

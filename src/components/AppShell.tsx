@@ -54,22 +54,35 @@ export default function AppShell({
   const unreadCount = notifications.filter((n) => !n.is_read).length;
 
   useEffect(() => {
-    setIsNativeApp(typeof window !== 'undefined' && 'Capacitor' in window);
+    const ua = typeof navigator !== 'undefined' ? navigator.userAgent : '';
+    setIsNativeApp(
+      typeof window !== 'undefined' &&
+        ('Capacitor' in window || /wv\)|Android.*Version\//i.test(ua))
+    );
   }, []);
 
   useEffect(() => {
     let active = true;
     const supabase = createClient();
-    supabase.auth.getUser().then(({ data }) => {
-      if (active && !data.user) {
+    supabase.auth.getSession().then(({ data }) => {
+      if (active && !data.session) {
         router.replace('/login');
       }
     });
+
+    try {
+      const cached = sessionStorage.getItem('mmm_notifications');
+      if (cached) setNotifications(JSON.parse(cached));
+    } catch {}
+
     fetch('/api/notifications')
-      .then((res) => (res.ok ? res.json() : { notifications: [] }))
+      .then((res) => (res.ok ? res.json() : null))
       .then((data) => {
-        if (active && Array.isArray(data.notifications)) {
+        if (active && data && Array.isArray(data.notifications)) {
           setNotifications(data.notifications);
+          try {
+            sessionStorage.setItem('mmm_notifications', JSON.stringify(data.notifications));
+          } catch {}
         }
       })
       .catch(() => {});
@@ -181,8 +194,8 @@ export default function AppShell({
       {/* Main Content */}
       <div className="flex-1 lg:pl-60 flex flex-col min-h-screen pb-28 lg:pb-0">
         <header
-          className={`sticky top-0 z-20 bg-white/95 backdrop-blur border-b border-slate-200 px-4 sm:px-6 flex items-center justify-between gap-3 transition-all ${
-            isNativeApp ? 'pt-8 pb-3 min-h-[76px]' : 'pt-[env(safe-area-inset-top)] min-h-16 py-2'
+          className={`sticky top-0 z-20 bg-white border-b border-slate-200 px-4 sm:px-6 flex items-center justify-between gap-3 ${
+            isNativeApp ? 'pt-10 pb-3 min-h-[84px]' : 'pt-[env(safe-area-inset-top)] min-h-16 py-2'
           }`}
         >
           <div className="flex items-center gap-3 min-w-0">
@@ -270,7 +283,7 @@ export default function AppShell({
           <div className="relative w-72 max-w-[85vw] bg-white h-full flex flex-col shadow-2xl z-10 animate-drawer-in">
             <div
               className={`flex items-center justify-between px-4 border-b border-slate-100 ${
-                isNativeApp ? 'pt-8 pb-3 min-h-[76px]' : 'h-16'
+                isNativeApp ? 'pt-10 pb-3 min-h-[84px]' : 'h-16'
               }`}
             >
               <div className="flex items-center gap-2">
@@ -319,7 +332,7 @@ export default function AppShell({
       )}
 
       {/* Mobile Bottom Nav (Phone App Style) */}
-      <nav className="lg:hidden fixed bottom-0 inset-x-0 bg-white/95 backdrop-blur border-t border-slate-200 z-30 flex items-center justify-around h-16 px-2 pb-[env(safe-area-inset-bottom)]">
+      <nav className="lg:hidden fixed bottom-0 inset-x-0 bg-white border-t border-slate-200 z-30 flex items-center justify-around h-16 px-2 pb-[env(safe-area-inset-bottom)]">
         {[
           { href: '/', label: 'Home', icon: LayoutDashboard },
           { href: '/transactions', label: 'History', icon: ArrowLeftRight },

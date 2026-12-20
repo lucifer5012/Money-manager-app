@@ -63,16 +63,31 @@ export default function DashboardPage() {
 
   const loadDashboard = useCallback(async () => {
     if (!monthKey) return;
-    setLoading(true);
     setError('');
+    let hasCache = false;
+    try {
+      const cached = sessionStorage.getItem(`mmm_dash_${monthKey}`);
+      if (cached) {
+        const parsed = JSON.parse(cached) as DashboardSummary;
+        setData(parsed);
+        setBudgetInput(String(parsed.monthlyBudget));
+        setLoading(false);
+        hasCache = true;
+      }
+    } catch {}
+
+    if (!hasCache) setLoading(true);
     try {
       const res = await fetch(`/api/dashboard?month=${monthKey}`);
       const json = await res.json();
       if (!res.ok) throw new Error(json.error || 'Failed to load dashboard');
       setData(json);
       setBudgetInput(String(json.monthlyBudget));
+      try {
+        sessionStorage.setItem(`mmm_dash_${monthKey}`, JSON.stringify(json));
+      } catch {}
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Unable to load dashboard');
+      if (!hasCache) setError(err instanceof Error ? err.message : 'Unable to load dashboard');
     } finally {
       setLoading(false);
     }
